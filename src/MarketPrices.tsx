@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import "./MarketPrices.css";
 
-// Use the deployed backend in production and localhost during local development.
+// Backend API configuration
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://127.0.0.1:8000"
+    : "https://smartagri-1-bzov.onrender.com")
 ).replace(/\/+$/, "");
 
 const API_URL = `${API_BASE_URL}/api/market-prices`;
 const OPTIONS_URL = `${API_BASE_URL}/api/market-options`;
+
 const PAGE_SIZE = 10;
 
 interface MarketRecord {
