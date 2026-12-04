@@ -156,7 +156,7 @@ export default function ProfitCalculator() {
         fontSize: 10,
         cellPadding: 4,
       },
-      didParseCell: (data) => {
+      didParseCell: (data: Parameters<NonNullable<Parameters<typeof autoTable>[1]["didParseCell"]>>[0]) => {
         if (
           data.section === "body" &&
           data.row.index === costLabels.length
@@ -196,7 +196,7 @@ export default function ProfitCalculator() {
         fontSize: 10,
         cellPadding: 4,
       },
-      didParseCell: (data) => {
+      didParseCell: (data: Parameters<NonNullable<Parameters<typeof autoTable>[1]["didParseCell"]>>[0]) => {
         if (data.section === "body" && data.row.index === 2) {
           data.cell.styles.fontStyle = "bold";
           data.cell.styles.textColor =
