@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import "./MarketPrices.css";
 
-const API_URL = "http://127.0.0.1:8000/api/market-prices";
-const OPTIONS_URL = "http://127.0.0.1:8000/api/market-options";
+// Use the deployed backend in production and localhost during local development.
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
+const API_URL = `${API_BASE_URL}/api/market-prices`;
+const OPTIONS_URL = `${API_BASE_URL}/api/market-options`;
 const PAGE_SIZE = 10;
 
 interface MarketRecord {
@@ -50,14 +55,6 @@ const EMPTY_FILTERS: Filters = {
   district: "",
   market: "",
   commodity: "",
-};
-
-const EMPTY_OPTIONS: MarketOptions = {
-  success: true,
-  states: [],
-  districts: [],
-  markets: [],
-  commodities: [],
 };
 
 const icons: Record<string, string> = {
