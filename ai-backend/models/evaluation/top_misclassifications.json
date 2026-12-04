@@ -1,0 +1,687 @@
+[
+    {
+        "actual": "Corn_(maize)___Northern_Leaf_Blight",
+        "predicted": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "count": 60
+    },
+    {
+        "actual": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Target_Spot",
+        "count": 20
+    },
+    {
+        "actual": "Grape___Black_rot",
+        "predicted": "Grape___Esca_(Black_Measles)",
+        "count": 19
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 18
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 15
+    },
+    {
+        "actual": "Peach___Bacterial_spot",
+        "predicted": "Peach___healthy",
+        "count": 14
+    },
+    {
+        "actual": "Potato___Late_blight",
+        "predicted": "Tomato___Late_blight",
+        "count": 12
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Apple___healthy",
+        "count": 10
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 10
+    },
+    {
+        "actual": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 10
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Strawberry___healthy",
+        "count": 9
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Late_blight",
+        "count": 9
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Target_Spot",
+        "count": 9
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Cherry_(including_sour)___Powdery_mildew",
+        "count": 8
+    },
+    {
+        "actual": "Pepper,_bell___Bacterial_spot",
+        "predicted": "Pepper,_bell___healthy",
+        "count": 8
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Peach___healthy",
+        "count": 8
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 8
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___healthy",
+        "count": 8
+    },
+    {
+        "actual": "Potato___healthy",
+        "predicted": "Soybean___healthy",
+        "count": 7
+    },
+    {
+        "actual": "Pepper,_bell___Bacterial_spot",
+        "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+        "count": 6
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 6
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Late_blight",
+        "count": 6
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 6
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 6
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Cherry_(including_sour)___healthy",
+        "count": 5
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Pepper,_bell___healthy",
+        "count": 5
+    },
+    {
+        "actual": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___healthy",
+        "count": 5
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Cherry_(including_sour)___Powdery_mildew",
+        "count": 4
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Bacterial_spot",
+        "count": 4
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 4
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Potato___Early_blight",
+        "count": 4
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Early_blight",
+        "count": 4
+    },
+    {
+        "actual": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+        "count": 3
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Apple___healthy",
+        "count": 3
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Apple___healthy",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Early_blight",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___healthy",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Early_blight",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 3
+    },
+    {
+        "actual": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+        "count": 3
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+        "count": 2
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Peach___Bacterial_spot",
+        "count": 2
+    },
+    {
+        "actual": "Apple___healthy",
+        "predicted": "Peach___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Cherry_(including_sour)___Powdery_mildew",
+        "count": 2
+    },
+    {
+        "actual": "Corn_(maize)___Common_rust_",
+        "predicted": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "count": 2
+    },
+    {
+        "actual": "Corn_(maize)___Northern_Leaf_Blight",
+        "predicted": "Corn_(maize)___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Grape___healthy",
+        "predicted": "Squash___Powdery_mildew",
+        "count": 2
+    },
+    {
+        "actual": "Potato___Late_blight",
+        "predicted": "Soybean___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Grape___Esca_(Black_Measles)",
+        "count": 2
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Cherry_(including_sour)___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Late_blight",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Target_Spot",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Cherry_(including_sour)___Powdery_mildew",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Potato___Late_blight",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Early_blight",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Pepper,_bell___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Tomato___Early_blight",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Leaf_Mold",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Leaf_Mold",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Target_Spot",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___healthy",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Early_blight",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Bacterial_spot",
+        "count": 2
+    },
+    {
+        "actual": "Tomato___healthy",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 2
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Apple___Black_rot",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Apple___Cedar_apple_rust",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Apple___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Peach___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Potato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Apple_scab",
+        "predicted": "Tomato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Apple___Apple_scab",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Peach___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Soybean___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Black_rot",
+        "predicted": "Tomato___Early_blight",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Cedar_apple_rust",
+        "predicted": "Apple___Apple_scab",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Cedar_apple_rust",
+        "predicted": "Peach___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Apple___Cedar_apple_rust",
+        "predicted": "Tomato___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Apple___healthy",
+        "predicted": "Apple___Apple_scab",
+        "count": 1
+    },
+    {
+        "actual": "Apple___healthy",
+        "predicted": "Cherry_(including_sour)___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Apple___healthy",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Cherry_(including_sour)___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+        "count": 1
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Peach___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Pepper,_bell___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Blueberry___healthy",
+        "predicted": "Tomato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Cherry_(including_sour)___Powdery_mildew",
+        "predicted": "Squash___Powdery_mildew",
+        "count": 1
+    },
+    {
+        "actual": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "predicted": "Corn_(maize)___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "predicted": "Tomato___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Corn_(maize)___Common_rust_",
+        "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+        "count": 1
+    },
+    {
+        "actual": "Corn_(maize)___Common_rust_",
+        "predicted": "Corn_(maize)___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Corn_(maize)___Northern_Leaf_Blight",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+    },
+    {
+        "actual": "Grape___Black_rot",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 1
+    },
+    {
+        "actual": "Grape___Esca_(Black_Measles)",
+        "predicted": "Grape___Black_rot",
+        "count": 1
+    },
+    {
+        "actual": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "predicted": "Strawberry___Leaf_scorch",
+        "count": 1
+    },
+    {
+        "actual": "Peach___Bacterial_spot",
+        "predicted": "Tomato___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Peach___Bacterial_spot",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 1
+    },
+    {
+        "actual": "Peach___healthy",
+        "predicted": "Peach___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Pepper,_bell___healthy",
+        "predicted": "Peach___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Pepper,_bell___healthy",
+        "predicted": "Pepper,_bell___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Potato___Early_blight",
+        "predicted": "Cherry_(including_sour)___Powdery_mildew",
+        "count": 1
+    },
+    {
+        "actual": "Potato___Early_blight",
+        "predicted": "Pepper,_bell___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Potato___Early_blight",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 1
+    },
+    {
+        "actual": "Potato___Late_blight",
+        "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+        "count": 1
+    },
+    {
+        "actual": "Potato___Late_blight",
+        "predicted": "Tomato___Early_blight",
+        "count": 1
+    },
+    {
+        "actual": "Potato___healthy",
+        "predicted": "Blueberry___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Potato___healthy",
+        "predicted": "Potato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Grape___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Peach___Bacterial_spot",
+        "count": 1
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Tomato___Early_blight",
+        "count": 1
+    },
+    {
+        "actual": "Raspberry___healthy",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 1
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Blueberry___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Soybean___healthy",
+        "predicted": "Potato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Squash___Powdery_mildew",
+        "predicted": "Tomato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Strawberry___Leaf_scorch",
+        "predicted": "Potato___Early_blight",
+        "count": 1
+    },
+    {
+        "actual": "Strawberry___healthy",
+        "predicted": "Cherry_(including_sour)___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Potato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Late_blight",
+        "predicted": "Tomato___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Leaf_Mold",
+        "predicted": "Tomato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Septoria_leaf_spot",
+        "predicted": "Potato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Apple___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Late_blight",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Target_Spot",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Grape___Black_rot",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Tomato___Target_Spot",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Tomato_mosaic_virus",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___Tomato_mosaic_virus",
+        "predicted": "Tomato___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___healthy",
+        "predicted": "Grape___Esca_(Black_Measles)",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___healthy",
+        "predicted": "Pepper,_bell___healthy",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___healthy",
+        "predicted": "Tomato___Early_blight",
+        "count": 1
+    },
+    {
+        "actual": "Tomato___healthy",
+        "predicted": "Tomato___Target_Spot",
+        "count": 1
+    }
+]

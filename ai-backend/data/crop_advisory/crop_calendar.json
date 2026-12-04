@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "country": "India",
+  "records": [
+    {
+      "state": "Karnataka",
+      "district": "Mysuru",
+      "crop": "Rice",
+      "season": "Kharif",
+      "calendar": {
+        "sowing": "May-June at Karnataka state level; July third week for irrigated paddy in the UAS Bengaluru Mysuru district profile",
+        "harvesting": "September-October at Karnataka state level"
+      },
+      "duration_days": {
+        "minimum": 120,
+        "maximum": 145,
+        "scope": "Karnataka general crop calendar"
+      },
+      "water_management": {
+        "guidance": "Water management depends on soil, irrigation availability and cultivation method.",
+        "verified": false
+      },
+      "cultivation_practices": [],
+      "precautions": [],
+      "sources": [
+        {
+          "name": "University of Agricultural Sciences, Bengaluru",
+          "reference": "Agroclimatic Characterization of Southern Dry Zone of Karnataka, Mysuru district profile",
+          "url": "https://www.uasbangalore.edu.in/wp-content/uploads/2022/03/Agroclimatic-Characterization-of-Southern-Dry-Zone-of-Karnataka.pdf"
+        },
+        {
+          "name": "Government of India",
+          "reference": "Agricultural Statistics at a Glance 2024-25, Crop Calendar of Major Crops",
+          "url": "https://nccd.gov.in/uploads/Agricultural_Statisitcs_at_a_Glance_2024_25_11da3cd37d.pdf"
+        },
+        {
+          "name": "State Level Bankers Committee, Karnataka",
+          "reference": "Important Crops in Karnataka",
+          "url": "https://slbckarnataka.com/UserFiles/slbc/167th%20SLBC%20Meeting%20Proceedings.pdf"
+        }
+      ],
+      "data_status": "Initial reference record - requires local validation"
+    }
+  ]
+}

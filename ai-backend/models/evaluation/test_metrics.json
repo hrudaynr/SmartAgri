@@ -1,0 +1,7 @@
+{
+    "test_accuracy": 95.52712671584649,
+    "test_loss": 0.2288080607873012,
+    "correct_predictions": 10230,
+    "incorrect_predictions": 479,
+    "total_images": 10709
+}

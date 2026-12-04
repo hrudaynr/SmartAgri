@@ -1,0 +1,166 @@
+.spotlight-card {
+  --glow-hue: 215;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(150, 185, 164, .45);
+  border-radius: 16px;
+  background:
+    radial-gradient(240px circle at var(--pointer-x) var(--pointer-y),
+      hsla(var(--glow-hue), 90%, 65%, .13), transparent 72%),
+    rgba(255, 255, 255, .88);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(190px circle at var(--pointer-x) var(--pointer-y),
+    hsla(var(--glow-hue), 90%, 55%, .72), transparent 75%);
+  pointer-events: none;
+  opacity: .72;
+}
+.spotlight-card:hover {
+  transform: translateY(-2px);
+  border-color: hsla(var(--glow-hue), 55%, 58%, .65);
+  box-shadow: 0 12px 28px rgba(21, 66, 42, .12);
+}
+.spotlight-card-custom {
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card { transition: none; }
+  .spotlight-card:hover { transform: none; }
+}
+@property --spotlight-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.spotlight-card {
+  --glow-hue: 145;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --spotlight-angle: 0deg;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 18px;
+
+  background:
+    linear-gradient(#ffffff, #fafffc) padding-box,
+    conic-gradient(
+      from var(--spotlight-angle),
+      #16a34a,
+      #38bdf8,
+      #8b5cf6,
+      #22c55e,
+      #16a34a
+    ) border-box;
+
+  animation: border-rotate 5s linear infinite;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Animated glowing border */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+
+  background: conic-gradient(
+    from var(--spotlight-angle),
+    #16a34a,
+    #38bdf8,
+    #8b5cf6,
+    #22c55e,
+    #16a34a
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.8;
+
+  filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Mouse-following spotlight */
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    260px circle at var(--pointer-x) var(--pointer-y),
+    rgba(34, 197, 94, 0.13),
+    transparent 75%
+  );
+}
+
+/* Keep card content above effects */
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover animation */
+.spotlight-card:hover {
+  transform: translateY(-5px) scale(1.005);
+
+  box-shadow:
+    0 15px 35px rgba(22, 163, 74, 0.16),
+    0 0 22px rgba(56, 189, 248, 0.12);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 9px rgba(34, 197, 94, 0.75));
+}
+
+/* Continuous border rotation */
+@keyframes border-rotate {
+  to {
+    --spotlight-angle: 360deg;
+  }
+}
+
+.spotlight-card-custom {
+  width: 100%;
+  height: auto;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card {
+    animation: none;
+    transition: none;
+  }
+
+  .spotlight-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,192 @@
+/* MAIN LOADER SCREEN */
+
+.smart-loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  width: 100%;
+
+  background: linear-gradient(
+    135deg,
+    #eaf8ed,
+    #d8f0df,
+    #f4fbf5
+  );
+}
+
+/* LOADER CARD */
+
+.smart-loader-card {
+  width: min(90%, 525px);
+  min-height: 465px;
+
+  padding: 65px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid rgba(54, 174, 101, 0.15);
+  border-radius: 30px;
+
+  box-shadow: 0 20px 60px rgba(25, 100, 55, 0.10);
+}
+
+/* ANIMATED SMART AGRI TEXT */
+
+.smart-agri-animation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  min-height: 90px;
+}
+
+.smart-agri-animation span:not(.loader-space) {
+  display: inline-block;
+
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  color: #36ae65;
+
+  animation: smartLetterAnimation 1.4s ease-in-out infinite;
+}
+
+.smart-agri-animation span:nth-child(odd) {
+  color: #174d2c;
+}
+
+.smart-agri-animation .loader-space {
+  width: 15px;
+}
+
+/* LETTER ANIMATION */
+
+@keyframes smartLetterAnimation {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translateY(-15px);
+    opacity: 1;
+  }
+}
+
+/* DESCRIPTION */
+
+.smart-loader-description {
+  margin-top: 25px;
+
+  font-size: 15px;
+  color: #66816d;
+
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* PROGRESS BAR */
+
+.smart-loader-bar {
+  width: 275px;
+  height: 6px;
+
+  margin-top: 40px;
+
+  background: #dcefe1;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.smart-loader-progress {
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #36ae65,
+    #8bdc78
+  );
+
+  border-radius: 20px;
+
+  animation: smartProgressAnimation 2s ease-in-out infinite;
+}
+
+@keyframes smartProgressAnimation {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* STATUS */
+
+.smart-loader-status {
+  margin-top: 22px;
+
+  font-size: 14px;
+  color: #66816d;
+
+  text-align: center;
+}
+
+/* FOOTER */
+
+.smart-loader-footer {
+  position: absolute;
+  bottom: 25px;
+
+  font-size: 11px;
+  letter-spacing: 2px;
+
+  color: #70917a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .smart-loader-card {
+    width: 90%;
+    min-height: 380px;
+    padding: 40px 15px;
+  }
+
+  .smart-agri-animation {
+    gap: 3px;
+  }
+
+  .smart-agri-animation span:not(.loader-space) {
+    font-size: 32px;
+  }
+
+  .smart-loader-description {
+    font-size: 12px;
+  }
+
+  .smart-loader-bar {
+    width: 220px;
+  }
+
+  .smart-loader-footer {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}

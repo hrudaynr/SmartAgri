@@ -1,0 +1,866 @@
+/* ==========================================
+   DISEASE DETECTION - GLOBAL
+========================================== */
+
+.disease-section {
+  width: 100%;
+  padding: 35px;
+  color: #183b29;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.disease-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.disease-tag {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #d8f2df;
+  color: #218c52;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.disease-heading h2 {
+  margin-top: 15px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #183b29;
+}
+
+.disease-heading p {
+  margin-top: 10px;
+  max-width: 600px;
+  color: #718276;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.disease-heading-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #dff3e4;
+  font-size: 30px;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.disease-container {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   COMMON CARDS
+========================================== */
+
+.disease-upload-card,
+.disease-info-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2eee5;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(27, 76, 45, 0.05);
+  min-width: 0;
+}
+
+.disease-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.disease-card-heading h3 {
+  color: #183b29;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.disease-card-heading span {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #eaf6ed;
+  color: #218c52;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* ==========================================
+   UPLOAD AREA
+========================================== */
+
+.disease-upload-area {
+  min-height: 270px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px dashed #b9d9c1;
+  border-radius: 15px;
+  background: #f8fcf9;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.disease-upload-area:hover {
+  border-color: #218c52;
+  background: #eff9f1;
+}
+
+.upload-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 17px;
+  border-radius: 20px;
+  background: #e0f3e5;
+  font-size: 30px;
+}
+
+.disease-upload-area h3 {
+  color: #183b29;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.disease-upload-area p {
+  color: #829087;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 11px 25px;
+  border-radius: 9px;
+  background: #218c52;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.disease-upload-area:hover .upload-button {
+  background: #176c3d;
+}
+
+.disease-upload-area small {
+  margin-top: 18px;
+  color: #9aa69e;
+  font-size: 11px;
+}
+
+/* ==========================================
+   IMAGE PREVIEW
+========================================== */
+
+.disease-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #e1eee4;
+  border-radius: 15px;
+  background: #f8fcf9;
+}
+
+.disease-preview img {
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #edf3ee;
+}
+
+.preview-details {
+  width: 100%;
+  margin-top: 17px;
+  text-align: center;
+}
+
+.preview-details span {
+  color: #218c52;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.preview-details p {
+  margin-top: 8px;
+  color: #829087;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.remove-image-button {
+  margin-top: 16px;
+  padding: 9px 20px;
+  border: 1px solid #e4aaaa;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #d34c4c;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.remove-image-button:hover {
+  background: #ffe3e3;
+}
+
+.remove-image-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   ANALYZE BUTTON
+========================================== */
+
+.analyze-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #279b5c, #176c3d);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(33, 140, 82, 0.16);
+  transition: 0.3s ease;
+}
+
+.analyze-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(33, 140, 82, 0.22);
+}
+
+.analyze-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================
+   INFORMATION CARD
+========================================== */
+
+.disease-info-item {
+  display: flex;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #edf2ee;
+}
+
+.disease-info-item:last-child {
+  border-bottom: none;
+}
+
+.disease-info-item > span {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background: #eaf6ed;
+  font-size: 21px;
+}
+
+.disease-info-item h4 {
+  margin-bottom: 7px;
+  color: #244b32;
+  font-size: 14px;
+}
+
+.disease-info-item p {
+  color: #829087;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   RESULT CARD
+========================================== */
+
+.disease-result-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 25px;
+  padding: 27px;
+  border: 1px solid #dceee1;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0faf3, #ffffff);
+  box-shadow: 0 5px 20px rgba(27, 76, 45, 0.04);
+}
+
+.result-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #dff3e4;
+  font-size: 27px;
+}
+
+.disease-result-card h3 {
+  color: #183b29;
+  font-size: 19px;
+}
+
+.disease-result-card > div > p {
+  margin-top: 9px;
+  color: #718276;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.model-status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #dff3e4;
+  color: #218c52;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.disease-loading {
+  margin-top: 25px;
+  padding: 35px;
+  text-align: center;
+  border: 1px solid #e0eee3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.loading-spinner {
+  width: 45px;
+  height: 45px;
+  margin: 0 auto 20px;
+  border: 4px solid #d9eddf;
+  border-top-color: #218c52;
+  border-radius: 50%;
+  animation: disease-spin 0.8s linear infinite;
+}
+
+@keyframes disease-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disease-loading h3 {
+  color: #218c52;
+  font-size: 17px;
+}
+
+.disease-loading p {
+  margin-top: 10px;
+  color: #829087;
+  font-size: 13px;
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.disease-error {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #f3caca;
+  border-radius: 11px;
+  background: #fff0f0;
+  color: #c62828;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   PREDICTION RESULTS
+========================================== */
+
+.prediction-results {
+  width: 100%;
+  min-width: 0;
+}
+
+.prediction-results > .result-icon {
+  margin-bottom: 15px;
+}
+
+.prediction-results > h3 {
+  font-size: 21px;
+}
+
+.prediction-main {
+  margin-top: 23px;
+  padding: 25px;
+  border: 1px solid #dceee1;
+  border-radius: 15px;
+  background: #f0f8f2;
+}
+
+.prediction-label {
+  display: block;
+  margin-top: 15px;
+  color: #66816d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.prediction-main h2 {
+  margin: 8px 0 20px;
+  color: #176c3d;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.confidence-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  color: #486650;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.confidence-display strong {
+  color: #218c52;
+  font-size: 23px;
+}
+
+.confidence-bar {
+  width: 100%;
+  height: 11px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce9df;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #42b76e, #168347);
+  transition: width 0.7s ease;
+}
+
+/* ==========================================
+   TOP THREE PREDICTIONS
+========================================== */
+
+.top-predictions {
+  margin-top: 25px;
+}
+
+.top-predictions h3 {
+  margin-bottom: 15px;
+  color: #183b29;
+  font-size: 17px;
+}
+
+.prediction-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid #e1ece3;
+  border-radius: 12px;
+  background: #f8fcf9;
+  transition: 0.2s;
+}
+
+.prediction-item:hover {
+  border-color: #acd4b6;
+  transform: translateX(3px);
+}
+
+.prediction-rank {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: #e1f3e5;
+  color: #218c52;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.prediction-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.prediction-details strong {
+  color: #183b29;
+  font-size: 13px;
+}
+
+.prediction-details p {
+  margin-top: 5px;
+  color: #829087;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.prediction-percentage {
+  flex-shrink: 0;
+  color: #218c52;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   DISCLAIMER
+========================================== */
+
+.prediction-disclaimer {
+  margin-top: 22px;
+  padding: 15px;
+  border: 1px solid #f0e4bc;
+  border-radius: 11px;
+  background: #fff9e9;
+  color: #82651e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+  .disease-container {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .disease-section {
+    padding: 18px;
+  }
+
+  .disease-heading {
+    align-items: flex-start;
+  }
+
+  .disease-heading h2 {
+    font-size: 23px;
+  }
+
+  .disease-heading-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .disease-upload-card,
+  .disease-info-card {
+    padding: 18px;
+  }
+
+  .disease-result-card {
+    padding: 18px;
+    flex-direction: column;
+  }
+
+  .prediction-main {
+    padding: 18px;
+  }
+
+  .prediction-main h2 {
+    font-size: 20px;
+  }
+
+  .prediction-item {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .prediction-percentage {
+    font-size: 12px;
+  }
+
+}
+/* ==========================================
+   AI RECOMMENDATIONS
+========================================== */
+
+.recommendations-section {
+  width: 100%;
+  margin-top: 30px;
+  padding: 25px;
+  border: 1px solid #dceee1;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #f1faf3, #ffffff);
+}
+
+.recommendations-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.recommendations-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #dff3e4;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.recommendations-tag {
+  color: #218c52;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.recommendations-header h3 {
+  margin-top: 5px;
+  color: #183b29;
+  font-size: 21px;
+}
+
+.recommendations-summary {
+  margin-bottom: 22px;
+  padding: 17px;
+  border-radius: 11px;
+  background: #eaf6ed;
+  color: #486650;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.recommendation-card {
+  padding: 20px;
+  border: 1px solid #e1ece3;
+  border-radius: 13px;
+  background: #ffffff;
+  min-width: 0;
+  transition: 0.25s ease;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-3px);
+  border-color: #acd4b6;
+  box-shadow: 0 6px 16px rgba(27, 76, 45, 0.07);
+}
+
+.recommendation-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.recommendation-card-heading span {
+  font-size: 23px;
+}
+
+.recommendation-card-heading h4 {
+  color: #176c3d;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.recommendation-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.recommendation-card li {
+  margin-bottom: 11px;
+  color: #68796d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.recommendation-card li::marker {
+  color: #279b5c;
+}
+
+.recommendation-caution {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid #f0e4bc;
+  border-radius: 11px;
+  background: #fff9e9;
+}
+
+.recommendation-caution > span {
+  font-size: 21px;
+}
+
+.recommendation-caution strong {
+  color: #82651e;
+  font-size: 13px;
+}
+
+.recommendation-caution p {
+  margin-top: 7px;
+  color: #82651e;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   RESPONSIVE RECOMMENDATIONS
+========================================== */
+
+@media (max-width: 700px) {
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendations-section {
+    padding: 17px;
+  }
+
+  .recommendations-header h3 {
+    font-size: 17px;
+  }
+}
+
+/* Recommendation text alignment fix */
+
+.recommendations-section {
+  text-align: left;
+}
+
+.recommendations-summary {
+  text-align: left;
+}
+
+.recommendation-card {
+  text-align: left;
+}
+
+.recommendation-card-heading {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.recommendation-card ul {
+  text-align: left;
+  padding-left: 22px;
+}
+
+.recommendation-card li {
+  text-align: left;
+}
+
+.recommendation-caution {
+  text-align: left;
+}
+/* ==========================================
+   PREDICTION CONFIDENCE WARNING
+========================================== */
+
+.confidence-warning {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 11px;
+  border: 1px solid #f0e4bc;
+  background: #fff9e9;
+}
+
+.confidence-warning strong {
+  font-size: 13px;
+  color: #82651e;
+}
+
+.confidence-warning p {
+  margin-top: 7px;
+  color: #82651e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.confidence-warning.low {
+  background: #fff0f0;
+  border-color: #f3caca;
+}
+
+.confidence-warning.low strong,
+.confidence-warning.low p {
+  color: #c62828;
+}
+
+.confidence-warning.moderate {
+  background: #fff9e9;
+  border-color: #f0e4bc;
+}
+
+.confidence-warning.high {
+  background: #eff9f1;
+  border-color: #cce8d3;
+}
+
+.confidence-warning.high strong,
+.confidence-warning.high p {
+  color: #218c52;
+}
