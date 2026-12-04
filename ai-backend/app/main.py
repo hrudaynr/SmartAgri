@@ -1,6 +1,8 @@
 import io
+
 from dotenv import load_dotenv
 load_dotenv()
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -12,9 +14,8 @@ from app.market_prices import (
     fetch_market_filter_options
 )
 
-# Disease detection
+# Disease detection recommendations
 from app.recommendations import get_recommendations
-from predict import predict_disease
 
 # Crop recommendation
 from crop_predict import predict_crop, get_feature_importance
@@ -35,12 +36,14 @@ from app import (
     order_models,
     payment_models
 )
+
 from app.labour_routes import router as labour_router
 from app.auth_routes import router as auth_router
 from app.equipment_routes import router as equipment_router
 from app.crop_market_routes import router as crop_market_router
 from app.order_routes import router as order_router
 from app.payment_routes import router as payment_router
+
 
 # ==========================================
 # CONFIGURATION
@@ -60,9 +63,13 @@ ALLOWED_TYPES = [
 # ==========================================
 
 class CropRequest(BaseModel):
+
     state: str = Field(min_length=2, max_length=80)
     district: str = Field(min_length=2, max_length=80)
-    season: str = Field(pattern="^(Kharif|Rabi|Zaid)$")
+
+    season: str = Field(
+        pattern="^(Kharif|Rabi|Zaid)$"
+    )
 
     nitrogen: float = Field(ge=0, le=200)
     phosphorus: float = Field(ge=0, le=200)
@@ -76,6 +83,7 @@ class CropRequest(BaseModel):
 
 
 class SoilAnalysisRequest(BaseModel):
+
     ph: float = Field(ge=0, le=14)
     nitrogen: float = Field(ge=0, le=10000)
     phosphorus: float = Field(ge=0, le=10000)
@@ -92,7 +100,8 @@ app = FastAPI(
     description=(
         "AI-powered crop recommendation, soil screening, "
         "agricultural advisory, disease detection, "
-        "market price intelligence, labour marketplace and farmer-buyer marketplace."
+        "market price intelligence, labour marketplace "
+        "and farmer-buyer marketplace."
     ),
     version="2.5.0"
 )
@@ -111,10 +120,12 @@ Base.metadata.create_all(bind=engine)
 
 app.add_middleware(
     CORSMiddleware,
+
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173"
     ],
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -124,6 +135,7 @@ app.add_middleware(
 # ==========================================
 # REGISTER API ROUTERS
 # ==========================================
+
 app.include_router(auth_router)
 app.include_router(labour_router)
 app.include_router(equipment_router)
@@ -131,16 +143,19 @@ app.include_router(crop_market_router)
 app.include_router(order_router)
 app.include_router(payment_router)
 
+
 # ==========================================
 # HOME
 # ==========================================
 
 @app.get("/")
 async def home():
+
     return {
         "success": True,
         "message": "Smart Agriculture AI Backend",
         "status": "running",
+
         "services": [
             "Plant Disease Detection",
             "Crop Recommendation",
@@ -158,9 +173,11 @@ async def home():
 
 @app.get("/health")
 async def health():
+
     return {
         "success": True,
         "status": "healthy",
+
         "services": {
             "disease_detection": "available",
             "crop_recommendation": "available",
@@ -180,7 +197,9 @@ async def health():
 
 @app.post("/api/soil-analysis")
 async def soil_analysis(data: SoilAnalysisRequest):
+
     try:
+
         result = analyze_soil(
             ph=data.ph,
             nitrogen=data.nitrogen,
@@ -192,12 +211,14 @@ async def soil_analysis(data: SoilAnalysisRequest):
         return result
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=422,
             detail=str(error)
         )
 
     except Exception as error:
+
         print("Soil analysis error:", str(error))
 
         raise HTTPException(
@@ -212,32 +233,52 @@ async def soil_analysis(data: SoilAnalysisRequest):
 
 @app.post("/api/disease-detection")
 async def disease_detection(file: UploadFile = File(...)):
-    # Validate image type
+
+    # --------------------------------------
+    # VALIDATE IMAGE TYPE
+    # --------------------------------------
+
     if file.content_type not in ALLOWED_TYPES:
+
         raise HTTPException(
             status_code=400,
             detail="Only JPG, PNG and WEBP images are supported."
         )
 
-    # Read uploaded image
+    # --------------------------------------
+    # READ IMAGE
+    # --------------------------------------
+
     contents = await file.read()
 
     if not contents:
+
         raise HTTPException(
             status_code=400,
             detail="Uploaded image is empty."
         )
 
-    # Validate file size
+    # --------------------------------------
+    # VALIDATE FILE SIZE
+    # --------------------------------------
+
     if len(contents) > MAX_FILE_SIZE:
+
         raise HTTPException(
             status_code=413,
             detail="Image size must not exceed 5 MB."
         )
 
-    # Validate image
+    # --------------------------------------
+    # VALIDATE IMAGE
+    # --------------------------------------
+
     try:
-        image = Image.open(io.BytesIO(contents))
+
+        image = Image.open(
+            io.BytesIO(contents)
+        )
+
         image.verify()
 
         image = Image.open(
@@ -249,13 +290,21 @@ async def disease_detection(file: UploadFile = File(...)):
         OSError,
         ValueError
     ):
+
         raise HTTPException(
             status_code=400,
             detail="Invalid or corrupted image."
         )
 
-    # Disease prediction
+    # --------------------------------------
+    # LAZY LOAD DISEASE MODEL
+    # --------------------------------------
+
     try:
+
+        # Import only when disease detection is requested
+        from predict import predict_disease
+
         result = predict_disease(image)
 
         recommendations = get_recommendations(
@@ -263,6 +312,7 @@ async def disease_detection(file: UploadFile = File(...)):
         )
 
     except Exception as error:
+
         print("Disease prediction error:", str(error))
 
         raise HTTPException(
@@ -270,16 +320,27 @@ async def disease_detection(file: UploadFile = File(...)):
             detail="Disease prediction failed."
         )
 
+    # --------------------------------------
+    # RESPONSE
+    # --------------------------------------
+
     return {
+
         "success": True,
+
         "filename": file.filename,
+
         "image_dimensions": {
             "width": image.width,
             "height": image.height
         },
+
         "prediction": result["prediction"],
+
         "top_predictions": result["top_predictions"],
+
         "recommendations": recommendations
+
     }
 
 
@@ -289,8 +350,9 @@ async def disease_detection(file: UploadFile = File(...)):
 
 @app.post("/api/crop-recommendation")
 async def crop_recommendation(data: CropRequest):
+
     try:
-        # Generate crop prediction
+
         result = predict_crop(
             nitrogen=data.nitrogen,
             phosphorus=data.phosphorus,
@@ -303,8 +365,12 @@ async def crop_recommendation(data: CropRequest):
 
         predicted_crop = result["recommended_crop"]
 
-        # Get regional agricultural advisory
+        # ----------------------------------
+        # REGIONAL AGRICULTURAL ADVISORY
+        # ----------------------------------
+
         try:
+
             regional_advisory = get_crop_advisory(
                 state=data.state,
                 district=data.district,
@@ -313,6 +379,7 @@ async def crop_recommendation(data: CropRequest):
             )
 
         except Exception as advisory_error:
+
             print(
                 "Advisory lookup error:",
                 str(advisory_error)
@@ -325,22 +392,36 @@ async def crop_recommendation(data: CropRequest):
                 )
             }
 
+        # ----------------------------------
+        # RESPONSE
+        # ----------------------------------
+
         return {
+
             "success": True,
+
             "message": "Crop recommendation generated successfully",
+
             "location": {
                 "state": data.state,
                 "district": data.district,
                 "season": data.season
             },
+
             "recommended_crop": predicted_crop,
+
             "prediction_score": result["prediction_score"],
+
             "top_recommendations": result["top_recommendations"],
+
             "regional_advisory": regional_advisory,
+
             "feature_importance": get_feature_importance()
+
         }
 
     except Exception as error:
+
         print("Crop recommendation error:", str(error))
 
         raise HTTPException(
@@ -362,19 +443,23 @@ def market_prices(
     offset: int = 0,
     limit: int = 10
 ):
+
     if offset < 0:
+
         raise HTTPException(
             status_code=400,
             detail="Offset cannot be negative."
         )
 
     if limit < 1 or limit > 100:
+
         raise HTTPException(
             status_code=400,
             detail="Limit must be between 1 and 100."
         )
 
     try:
+
         result = fetch_market_prices(
             state=state,
             district=district,
@@ -387,12 +472,14 @@ def market_prices(
         return result
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=400,
             detail=str(error)
         )
 
     except Exception as error:
+
         print("Market price error:", str(error))
 
         raise HTTPException(
@@ -411,7 +498,9 @@ def market_options(
     district: str | None = None,
     market: str | None = None
 ):
+
     try:
+
         result = fetch_market_filter_options(
             state=state,
             district=district,
@@ -421,6 +510,7 @@ def market_options(
         return result
 
     except Exception as error:
+
         print("Market options error:", str(error))
 
         raise HTTPException(

@@ -1,5 +1,6 @@
 import sys
 import torch
+import threading
 
 from pathlib import Path
 from PIL import Image
@@ -15,19 +16,30 @@ from model import create_model
 BASE_DIR = Path(__file__).resolve().parent
 
 MODEL_PATH = BASE_DIR / "models" / "best_model_finetuned.pth"
+
 DEVICE = torch.device("cpu")
 
 IMAGE_SIZE = 224
 
-# Initial display thresholds.
-# These are not calibrated probability thresholds.
 HIGH_CONFIDENCE = 80.0
 MODERATE_CONFIDENCE = 60.0
+
+# Reduce CPU thread usage
+torch.set_num_threads(1)
+
+
+# ==================================================
+# GLOBAL MODEL CACHE
+# ==================================================
+
+model = None
+class_names = None
+
+model_lock = threading.Lock()
 
 
 # ==================================================
 # IMAGE TRANSFORMATION
-# Must match validation preprocessing
 # ==================================================
 
 transform = transforms.Compose([
@@ -47,48 +59,73 @@ transform = transforms.Compose([
 
 
 # ==================================================
-# LOAD TRAINED MODEL
+# LOAD MODEL ONLY WHEN REQUIRED
 # ==================================================
 
 def load_prediction_model():
 
-    if not MODEL_PATH.exists():
+    global model, class_names
 
-        raise FileNotFoundError(
-            f"Trained model not found: {MODEL_PATH}"
+    # Return cached model if already loaded
+    if model is not None:
+
+        return model, class_names
+
+    with model_lock:
+
+        # Double-check after acquiring lock
+        if model is not None:
+
+            return model, class_names
+
+        if not MODEL_PATH.exists():
+
+            raise FileNotFoundError(
+                f"Trained model not found: {MODEL_PATH}"
+            )
+
+        print("Loading trained MobileNetV3-Large...")
+
+        # Load checkpoint
+        checkpoint = torch.load(
+            MODEL_PATH,
+            map_location=DEVICE,
+            weights_only=True
         )
 
-    print("Loading trained MobileNetV3-Large...")
+        loaded_class_names = checkpoint["class_names"]
 
-    checkpoint = torch.load(
-        MODEL_PATH,
-        map_location=DEVICE,
-        weights_only=False
-    )
+        if len(loaded_class_names) != 38:
 
-    class_names = checkpoint["class_names"]
+            raise ValueError(
+                "Expected 38 classes, found "
+                f"{len(loaded_class_names)}"
+            )
 
-    model = create_model()
+        # Create architecture without downloading ImageNet weights
+        loaded_model = create_model()
 
-    model.load_state_dict(
-        checkpoint["model_state_dict"]
-    )
+        loaded_model.load_state_dict(
+            checkpoint["model_state_dict"]
+        )
 
-    model.to(DEVICE)
+        loaded_model.to(DEVICE)
 
-    model.eval()
+        loaded_model.eval()
 
-    print("Trained model loaded successfully!")
-    print("Total classes:", len(class_names))
+        # Cache model
+        model = loaded_model
+        class_names = loaded_class_names
 
-    return model, class_names
+        del checkpoint
 
+        print("Trained model loaded successfully!")
 
-# ==================================================
-# INITIALIZE MODEL
-# ==================================================
+        print("Architecture: MobileNetV3-Large")
 
-model, class_names = load_prediction_model()
+        print("Number of classes:", len(class_names))
+
+        return model, class_names
 
 
 # ==================================================
@@ -170,6 +207,9 @@ def assess_confidence(confidence):
 
 def predict_disease(image):
 
+    # Load model only when prediction is requested
+    prediction_model, prediction_classes = load_prediction_model()
+
     # ----------------------------------------------
     # LOAD IMAGE
     # ----------------------------------------------
@@ -202,7 +242,7 @@ def predict_disease(image):
 
     with torch.inference_mode():
 
-        outputs = model(input_tensor)
+        outputs = prediction_model(input_tensor)
 
         probabilities = torch.softmax(
             outputs,
@@ -226,7 +266,7 @@ def predict_disease(image):
         top_indices[0]
     ):
 
-        class_name = class_names[index.item()]
+        class_name = prediction_classes[index.item()]
 
         plant_name, disease_name = class_name.split(
             "___",
@@ -249,7 +289,7 @@ def predict_disease(image):
         })
 
     # ----------------------------------------------
-    # ASSESS TOP PREDICTION
+    # ASSESS CONFIDENCE
     # ----------------------------------------------
 
     primary_prediction = predictions[0]
@@ -292,27 +332,21 @@ def display_result(result):
     print("=" * 55)
 
     print("\nPredicted Plant:")
-
     print(prediction["plant"])
 
     print("\nPredicted Disease:")
-
     print(prediction["disease"])
 
     print("\nConfidence:")
-
     print(f'{prediction["confidence"]}%')
 
     print("\nPrediction Status:")
-
     print(prediction["prediction_status"].upper())
 
     print("\nRequires Confirmation:")
-
     print(prediction["requires_confirmation"])
 
     print("\nAssessment:")
-
     print(prediction["message"])
 
     print("\n" + "-" * 55)
