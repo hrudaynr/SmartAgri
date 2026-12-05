@@ -439,18 +439,15 @@ function FarmerDashboard() {
 
       {/* MOBILE SIDEBAR TOGGLE - kept outside main-content stacking context */}
       <button
-        type="button"
-        className={`menu-toggle ${sidebarOpen ? "is-open" : ""}`}
-        onClick={() => setSidebarOpen((previous) => !previous)}
-        aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
-        aria-expanded={sidebarOpen}
-        aria-controls="app-sidebar"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
+  className={`menu-toggle ${sidebarOpen ? "is-open" : ""}`}
+  onClick={() => setSidebarOpen((previous) => !previous)}
+  aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+  aria-expanded={sidebarOpen}
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
       {/* Tap outside the drawer to close it on mobile */}
       {sidebarOpen && (
         <button
