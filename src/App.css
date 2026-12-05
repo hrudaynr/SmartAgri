@@ -4267,3 +4267,153 @@ body {
     margin-left: 0;
   }
 }
+
+
+/* =====================================================
+   FINAL SIDEBAR RESPONSIVE FIX
+   Keep the existing dashboard styling and feature rules.
+===================================================== */
+
+/* Desktop: fixed collapsible sidebar */
+@media (min-width: 769px) {
+  .sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width, 290px) !important;
+    min-width: var(--sidebar-width, 290px) !important;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1000;
+    transform: translateX(0);
+    opacity: 1;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+  }
+
+  .app:not(.sidebar-open) .sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .main-content {
+    margin-left: var(--sidebar-width, 290px) !important;
+    width: calc(100% - var(--sidebar-width, 290px)) !important;
+    transition: margin-left 0.35s ease, width 0.35s ease;
+  }
+
+  .app:not(.sidebar-open) .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .menu-toggle {
+    position: relative;
+    z-index: 1101;
+  }
+}
+
+/* Mobile/tablet: off-canvas drawer */
+@media (max-width: 768px) {
+  .app {
+    display: block !important;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(290px, 84vw) !important;
+    min-width: 0 !important;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    z-index: 1200;
+    transform: translateX(-105%);
+    opacity: 1;
+    pointer-events: none;
+    transition: transform 0.32s ease;
+    box-shadow: 12px 0 35px rgba(0, 35, 18, 0.25);
+  }
+
+  .app.sidebar-open .sidebar {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .app:not(.sidebar-open) .sidebar {
+    transform: translateX(-105%);
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  .main-content,
+  .app.sidebar-open .main-content,
+  .app:not(.sidebar-open) .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 76px 16px 24px !important;
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    position: fixed !important;
+    top: 14px;
+    left: 14px;
+    z-index: 1300 !important;
+    margin: 0 !important;
+    width: 46px;
+    height: 44px;
+    box-shadow: 0 5px 18px rgba(0, 60, 30, 0.25);
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .topbar > div:last-child {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .welcome {
+    gap: 15px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .main-content,
+  .app.sidebar-open .main-content,
+  .app:not(.sidebar-open) .main-content {
+    padding: 70px 12px 20px !important;
+  }
+
+  .topbar h2 {
+    font-size: 21px;
+  }
+
+  .profile {
+    padding: 10px 13px;
+  }
+
+  .welcome {
+    min-height: auto;
+    padding: 22px 18px;
+  }
+
+  .welcome p {
+    font-size: 14px;
+  }
+
+  .welcome-icon {
+    font-size: 42px;
+  }
+}

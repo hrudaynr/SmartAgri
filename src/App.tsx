@@ -247,7 +247,9 @@ function FarmerDashboard() {
   // SIDEBAR STATE
   // ========================================
 
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(
+  () => window.innerWidth > 768
+);
 
   // ========================================
   // CROP GROWTH
