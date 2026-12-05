@@ -437,11 +437,35 @@ function FarmerDashboard() {
       }`}
     >
 
+      {/* MOBILE SIDEBAR TOGGLE - kept outside main-content stacking context */}
+      <button
+        type="button"
+        className={`menu-toggle ${sidebarOpen ? "is-open" : ""}`}
+        onClick={() => setSidebarOpen((previous) => !previous)}
+        aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+        aria-expanded={sidebarOpen}
+        aria-controls="app-sidebar"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      {/* Tap outside the drawer to close it on mobile */}
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* ==================================
           SIDEBAR
       ================================== */}
 
-      <aside className="sidebar">
+      <aside className="sidebar" id="app-sidebar">
 
         <h2>🌾 SmartFarm AI</h2>
 
@@ -460,21 +484,21 @@ function FarmerDashboard() {
             🏠 Dashboard
           </a>
 
-          <a href="#crop-planning">🌱 Crop Planning</a>
+          <a href="#crop-planning" onClick={() => setSidebarOpen(false)}>🌱 Crop Planning</a>
 
-          <a href="#soil-analysis">🧪 Soil Analysis</a>
+          <a href="#soil-analysis" onClick={() => setSidebarOpen(false)}>🧪 Soil Analysis</a>
 
-          <a href="#disease-detection">🌿 Disease Detection</a>
+          <a href="#disease-detection" onClick={() => setSidebarOpen(false)}>🌿 Disease Detection</a>
 
-          <a href="#market">📈 Market Prices</a>
+          <a href="#market" onClick={() => setSidebarOpen(false)}>📈 Market Prices</a>
 
-          <a href="#labour">👨‍🌾 Labour Services</a>
+          <a href="#labour" onClick={() => setSidebarOpen(false)}>👨‍🌾 Labour Services</a>
 
-          <a href="#equipment">🚜 Equipment Rental</a>
+          <a href="#equipment" onClick={() => setSidebarOpen(false)}>🚜 Equipment Rental</a>
 
-          <a href="#sell-crops">🛒 Sell Crops</a>
+          <a href="#sell-crops" onClick={() => setSidebarOpen(false)}>🛒 Sell Crops</a>
 
-          <a href="#profit">💰 Profit Calculator</a>
+          <a href="#profit" onClick={() => setSidebarOpen(false)}>💰 Profit Calculator</a>
 
           
 
@@ -487,23 +511,6 @@ function FarmerDashboard() {
       ================================== */}
 
       <main className="main-content" id="home">
-
-        {/* ANIMATED MENU BUTTON */}
-
-        <button
-          className="menu-toggle"
-          onClick={() =>
-            setSidebarOpen((previous) => !previous)
-          }
-          aria-label={
-            sidebarOpen ? "Hide sidebar" : "Show sidebar"
-          }
-          aria-expanded={sidebarOpen}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
 
         {/* ==================================
             TOPBAR
