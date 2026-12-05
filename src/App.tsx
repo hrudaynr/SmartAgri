@@ -1,6 +1,7 @@
 
 import "./App.css";
 import SoilAnalysis from "./SoilAnalysis";
+import { API_BASE_URL } from "./api";
 import MarketPrices from "./MarketPrices";
 import LabourMarketplace from "./LabourMarketplace";
 import EquipmentRental from "./EquipmentRental";
@@ -128,7 +129,7 @@ interface CropRecommendationResponse {
   }[];
 }
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
 
 const INDIAN_STATES_AND_UTS = [
   "Andhra Pradesh",

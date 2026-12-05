@@ -34,6 +34,7 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 
 cd /d R:\SmartAgriculture\smart-agriculture-ai\ai-backend
 venv\Scripts\activate
+python -c "import secrets; print(secrets.token_urlsafe(64))"
 set JWT_SECRET_KEY=SmartAgri_2026_ChangeToYourOwnLongRandomSecret_92xK7
 python -m uvicorn app.main:app --reload
 

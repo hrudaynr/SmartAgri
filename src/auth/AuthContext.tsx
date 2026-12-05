@@ -6,12 +6,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-
-// Production backend URL comes from Vite environment variables.
-// Localhost is used only when running locally without a configured URL.
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
+import { API_BASE_URL } from "../api";
+// API configuration
 
 export type UserRole = "farmer" | "worker";
 
@@ -27,6 +23,15 @@ interface LoginResponse {
   access_token: string;
   token_type: string;
   user: User;
+}
+
+interface ApiResponse {
+  detail?: string;
+  message?: string;
+  access_token?: string;
+  token_type?: string;
+  user?: User;
+  [key: string]: unknown;
 }
 
 export interface RegisterData {
@@ -60,8 +65,10 @@ const AuthContext = createContext<AuthContextType | undefined>(
   undefined
 );
 
-// Safely read API responses, including non-JSON error responses.
-async function readResponse(response: Response) {
+// Safely parse API responses.
+async function readResponse(
+  response: Response
+): Promise<ApiResponse> {
   const text = await response.text();
 
   if (!text) {
@@ -69,15 +76,16 @@ async function readResponse(response: Response) {
   }
 
   try {
-    return JSON.parse(text);
+    return JSON.parse(text) as ApiResponse;
   } catch {
     return { detail: text };
   }
 }
 
+// Error handling
 function getErrorMessage(error: unknown): string {
   if (error instanceof TypeError) {
-    return "Unable to connect to the server. Please check your internet connection and backend availability.";
+    return "Unable to connect to the server. Please check your internet connection or try again later.";
   }
 
   return error instanceof Error
@@ -98,7 +106,7 @@ export function AuthProvider({
 
   const [isLoading, setIsLoading] = useState(true);
 
-  // Restore and validate an existing login session.
+  // Restore existing login session.
   useEffect(() => {
     let active = true;
 
@@ -112,7 +120,9 @@ export function AuthProvider({
         const response = await fetch(
           `${API_BASE_URL}/api/auth/me`,
           {
+            method: "GET",
             headers: {
+              Accept: "application/json",
               Authorization: `Bearer ${token}`,
             },
           }
@@ -122,10 +132,10 @@ export function AuthProvider({
           throw new Error("Session expired. Please log in again.");
         }
 
-        const userData: User = await readResponse(response);
+        const userData = await readResponse(response);
 
         if (active) {
-          setUser(userData);
+          setUser(userData as unknown as User);
         }
       } catch {
         sessionStorage.removeItem("access_token");
@@ -141,7 +151,7 @@ export function AuthProvider({
       }
     }
 
-    restoreSession();
+    void restoreSession();
 
     return () => {
       active = false;
@@ -160,6 +170,7 @@ export function AuthProvider({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Accept: "application/json",
           },
           body: JSON.stringify({
             phone: phone.trim(),
@@ -176,7 +187,7 @@ export function AuthProvider({
         );
       }
 
-      const result = data as LoginResponse;
+      const result = data as unknown as LoginResponse;
 
       if (!result.access_token || !result.user) {
         throw new Error("Invalid login response from server.");
@@ -203,6 +214,7 @@ export function AuthProvider({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Accept: "application/json",
           },
           body: JSON.stringify(data),
         }
@@ -213,12 +225,11 @@ export function AuthProvider({
       if (!response.ok) {
         throw new Error(
           result.detail ||
-          result.message ||
-          "Registration failed."
+            result.message ||
+            "Registration failed."
         );
       }
 
-      // Automatically log in after successful registration.
       await login(data.phone, data.password);
     } catch (error) {
       throw new Error(getErrorMessage(error));
@@ -232,7 +243,7 @@ export function AuthProvider({
     setUser(null);
   }
 
-  // Authenticated API requests
+  // Authenticated API requests.
   async function authFetch(
     endpoint: string,
     options: RequestInit = {}
@@ -244,6 +255,7 @@ export function AuthProvider({
     const headers = new Headers(options.headers);
 
     headers.set("Authorization", `Bearer ${token}`);
+    headers.set("Accept", "application/json");
 
     if (
       options.body &&
@@ -268,7 +280,6 @@ export function AuthProvider({
 
       if (response.status === 401) {
         logout();
-
         throw new Error(
           "Your session has expired. Please log in again."
         );

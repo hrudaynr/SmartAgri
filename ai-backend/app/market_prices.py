@@ -161,12 +161,15 @@ def fetch_market_prices(
     limit=10,
 ):
     """
-    Fetch market prices from AGMARKNET.
+    Return market prices from AGMARKNET with persistent-cache fallback.
 
-    The API's price unit is generally INR per quintal.
-    The API filters use the resource field names: state,
-    district, market and commodity.
+    Fresh cached records are used first. Expired cache entries are refreshed
+    from AGMARKNET. If AGMARKNET is unreachable, matching stale cached
+    records are returned instead of failing immediately.
+
+    Prices are generally expressed in INR per quintal.
     """
+
     try:
         offset = int(offset)
         limit = int(limit)
@@ -198,39 +201,51 @@ def fetch_market_prices(
         "commodity": _clean(commodity),
     }
 
-    params = {
-        "offset": offset,
-        "limit": limit,
-    }
-
-    # Use filters[state], not filters[state.keyword].
-    # The AGMARKNET resource field is named "state".
-    for field, value in filters.items():
-        if value:
-            params[f"filters[{field}]"] = value
-
     try:
-        data = _make_api_request(params)
-        records = data.get("records", [])
+        # This helper checks the persistent cache first, refreshes expired
+        # entries, and falls back to stale records if the API is unavailable.
+        result = _get_market_records(
+            state=filters["state"],
+            district=filters["district"],
+            market=filters["market"],
+        )
 
-        if not isinstance(records, list):
-            records = []
+        records = result["records"]
 
-        records = [
-            _normalise_record(record)
-            for record in records
-            if isinstance(record, dict)
-        ]
+        # Commodity is filtered locally because the cache key is based on
+        # state, district and market.
+        if filters["commodity"]:
+            records = [
+                record
+                for record in records
+                if _matches(
+                    record.get("commodity"),
+                    filters["commodity"],
+                )
+            ]
+
+        total = len(records)
+        page_records = records[offset:offset + limit]
+
+        source = result["source"]
+        is_stale = source == "stale_local_cache"
 
         return {
             "success": True,
-            "source": "AGMARKNET",
-            "total": int(data.get("total", len(records)) or 0),
-            "count": len(records),
+            "source": source,
+            "cache_age_seconds": result["cache_age_seconds"],
+            "message": (
+                "AGMARKNET is temporarily unavailable. "
+                "Showing previously cached market prices."
+                if is_stale
+                else "Market prices loaded successfully."
+            ),
+            "total": total,
+            "count": len(page_records),
             "offset": offset,
             "limit": limit,
             "filters": filters,
-            "records": records,
+            "records": page_records,
         }
 
     except Exception as error:
@@ -245,8 +260,6 @@ def fetch_market_prices(
             "filters": filters,
             "records": [],
         }
-
-
 # =========================================================
 # PERSISTENT CACHE STORAGE
 # =========================================================

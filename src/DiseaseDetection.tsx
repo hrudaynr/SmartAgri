@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./DiseaseDetection.css";
+import { API_BASE_URL } from "./api";
 
 // ==========================================
 // TYPES
@@ -124,13 +125,13 @@ export default function DiseaseDetection() {
       const formData = new FormData();
       formData.append("file", selectedFile);
 
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/disease-detection",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+const response = await fetch(
+  `${API_BASE_URL}/api/disease-detection`,
+  {
+    method: "POST",
+    body: formData,
+  }
+);
 
       const data = await response.json();
 

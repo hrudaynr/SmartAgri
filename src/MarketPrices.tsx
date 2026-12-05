@@ -2,12 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./MarketPrices.css";
 
 // Backend API configuration
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV
-    ? "http://127.0.0.1:8000"
-    : "https://smartagri-1-bzov.onrender.com")
-).replace(/\/+$/, "");
+import { API_BASE_URL } from "./api";
 
 const API_URL = `${API_BASE_URL}/api/market-prices`;
 const OPTIONS_URL = `${API_BASE_URL}/api/market-options`;

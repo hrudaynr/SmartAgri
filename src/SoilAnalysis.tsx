@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+// const API_BASE_URL = "http://127.0.0.1:8000";
+import { API_BASE_URL } from "./api";
 
 type SoilFinding = {
   parameter: string;
@@ -102,7 +103,7 @@ function SoilAnalysis() {
 
       setError(
         message.includes("Failed to fetch")
-          ? "Could not connect to the backend. Make sure FastAPI is running at http://127.0.0.1:8000."
+          ? "Could not connect to the backend. Please check your internet connection and try again."
           : message
       );
     } finally {
