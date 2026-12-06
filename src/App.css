@@ -4598,3 +4598,42 @@ body {
     transform: translateY(-7.5px) rotate(-45deg) !important;
   }
 }
+
+/* FINAL SIDEBAR TOGGLE FIX */
+
+.menu-toggle {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.menu-toggle span {
+  display: block !important;
+  width: 21px !important;
+  height: 2.5px !important;
+  background: white !important;
+  border-radius: 5px !important;
+
+  /* Default: hamburger icon */
+  opacity: 1 !important;
+  transform: none !important;
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.25s ease !important;
+}
+
+/* Sidebar OPEN: transform hamburger into X */
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg) !important;
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0 !important;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg) !important;
+}
